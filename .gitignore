@@ -1,0 +1,7 @@
+_build/__pycache__/
+_build/learn/.qr.swift
+_build/learn/__pycache__/
+_build/tmp/
+
+# build sources and data live in the private repo oguzcamurr/verba-site-src (owner 2026-11-30)
+_build/
