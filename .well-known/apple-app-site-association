@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3B2P2A675J.com.oguzcamur.verbalearn"],
+        "components": [
+          { "/": "/c/*", "comment": "A friend's challenge (Challenge.webBase)" },
+          { "/": "/l/*", "comment": "A teacher's quiz list (StudyListLink.webBase)" }
+        ]
+      }
+    ]
+  }
+}
