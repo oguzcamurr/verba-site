@@ -1,0 +1,9 @@
+Verba 3.0 open data (verbavocab.com/open-data)
+
+Every data file in this folder is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+  Summary (deed): https://creativecommons.org/licenses/by-sa/4.0/
+  Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+
+Who made what, and what Verba changed, is in README.md and in the header of each file.
+The material is provided as-is, without warranties (sections 5 and 6 of the licence).
