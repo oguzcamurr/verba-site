@@ -44,6 +44,24 @@
   } else if (!isNaN(p)) {
     document.getElementById('lead').textContent = 'Your friend got ' + p + ' of 10. Can you beat that?';
   }
+  // Game Center activities' fallback (Verba 3.0): ?act=daily (the daily challenge) or ?act=live[&code=AB-CD] (a live
+  // match, maybe with a party code). Handed to Verba as verba://challenge?act=..., like a challenge.
+  var act = (q.get('act') || '').toLowerCase();
+  if (act === 'daily' || act === 'live') {
+    var code = (q.get('code') || '').trim().toUpperCase();
+    code = act === 'live' && /^[A-Z0-9-]{4,13}$/.test(code) ? code : '';
+    ok = true;
+    app = 'verba://challenge?act=' + act + (code ? '&code=' + encodeURIComponent(code) : '');
+    var tr = document.documentElement.lang === 'tr';
+    var text = act === 'daily'
+      ? (tr ? ['Verba günlük yarışma', 'Günün yarışması: herkese aynı tur. Verba\'da oyna.']
+            : ['Verba daily challenge', "Today's daily challenge: the same round for everyone. Play it in Verba."])
+      : (tr ? ['Verba canlı düello', 'Bir arkadaşın seni Verba\'da canlı kelime düellosuna çağırdı.' + (code ? ' Parti kodu: ' + code : '')]
+            : ['Verba live match', 'A friend invited you to a live word match in Verba.' + (code ? ' Party code: ' + code : '')]);
+    document.title = text[0];
+    document.getElementById('title').textContent = text[0];
+    document.getElementById('lead').textContent = text[1];
+  }
   if (ok) {
     document.getElementById('open').href = app;
     location.href = app;   // opens Verba right away when it's installed
