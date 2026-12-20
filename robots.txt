@@ -3,6 +3,7 @@ Allow: /
 Disallow: /*.pdf$
 
 Sitemap: https://verbavocab.com/sitemap.xml
+Sitemap: https://verbavocab.com/sitemap-guides.xml
 Sitemap: https://verbavocab.com/sitemap-learn-de.xml
 Sitemap: https://verbavocab.com/sitemap-learn-en.xml
 Sitemap: https://verbavocab.com/sitemap-learn-es.xml
