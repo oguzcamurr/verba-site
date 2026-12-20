@@ -8,3 +8,4 @@ Sitemap: https://verbavocab.com/sitemap-learn-en.xml
 Sitemap: https://verbavocab.com/sitemap-learn-es.xml
 Sitemap: https://verbavocab.com/sitemap-learn-tr.xml
 Sitemap: https://verbavocab.com/sitemap-lists.xml
+Sitemap: https://verbavocab.com/sitemap-intent.xml
