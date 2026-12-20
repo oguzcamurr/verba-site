@@ -1,4 +1,5 @@
-/* Word-list landing pages (/toefl-vocabulary-list/ and friends): only what learn.css doesn't already have. */
+/* Word-list landing pages (/toefl-vocabulary-list/ and friends): only what learn.css doesn't already have.
+   Light Verba 3.0 touch (growthpilot 04_web_sitesi_3.0.md section 7): CTA gradient, vellum feature cards with family colours. */
 .lp .store { font-size: 16px; padding: 12px 22px; }
 .lp .top-store { min-height: 38px; padding: 8px 14px; font-size: 14px; }
 .lp .full-list { justify-content: flex-start; }
@@ -7,13 +8,18 @@ table.words tr.grp th { width: auto; padding: 18px 18px 8px; border-top: 0; font
 .lp-why { padding: 40px 0 8px; }
 .lp-why h2 { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; margin: 0 0 22px; max-width: 760px; }
 .lp-why .feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.lp-why .feat { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; }
+.lp-why .feat { background: linear-gradient(180deg, #FFFDF9, #FFF8EE); border: 1px solid rgba(140, 96, 56, .14); border-radius: 20px; padding: 18px 18px 16px; }
+.lp-why .feat::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; margin-bottom: 12px; background: #B9562B; }
+.lp-why .feat:nth-child(2)::before { background: #619E5C; }
+.lp-why .feat:nth-child(3)::before { background: #2F968C; }
+.lp-why .feat:nth-child(4)::before { background: #A2498D; }
 .lp-why .feat h3 { margin: 0 0 8px; font: 800 17px/1.25 var(--sans); color: var(--ink); }
 .lp-why .feat p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .lp-plans { margin: 20px 0 0; max-width: 820px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
 .lp-trust { margin: 8px 0 0; font-size: 14.5px; font-weight: 700; color: var(--sage); }
-.lp .app-cta .btn.primary { background: var(--terra); color: #fff; border-color: var(--terra); }
-.lp .app-cta .btn.primary:hover { background: var(--terra-deep); }
+/* Verba 3.0 CTA (VerbaDesign v3: ctaTop #B9572A -> ctaBottom #9A411B, lip #7E3314); only on these pages. */
+.lp .btn.primary.store, .lp .btn.primary.top-store { background: linear-gradient(180deg, #B9572A, #9A411B); color: #fff; border-color: #9A411B; box-shadow: 0 2px 0 #7E3314; border-radius: 14px; }
+.lp .btn.primary.store:hover, .lp .btn.primary.top-store:hover { background: linear-gradient(180deg, #A94E25, #8A3A18); }
 .lp .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 @media (max-width: 1020px) { .lp-why .feats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 680px) {
