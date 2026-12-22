@@ -62,6 +62,18 @@
     document.getElementById('title').textContent = text[0];
     document.getElementById('lead').textContent = text[1];
   }
+  // Verba 3.0 link duels: ?g=<game>&l=en&v=A2&d=<payload> (the app checks the payload; here only its shape).
+  if (/^[a-z]{1,12}$/.test(q.get('g') || '') && /^[a-z]{2}$/.test(q.get('l') || '') && /^[ABC][12]$/.test(q.get('v') || '') &&
+      /^[A-Za-z0-9_-]{20,900}$/.test(q.get('d') || '')) {
+    ok = true;
+    app = 'verba://challenge?' + ['g', 'l', 'v', 'd'].map(function (k) { return k + '=' + encodeURIComponent(q.get(k)); }).join('&');
+    var trDuel = document.documentElement.lang === 'tr';
+    var duel = trDuel ? ['Verba düellosu', 'Bir arkadaşın seni kelime düellosuna çağırdı (' + q.get('v') + '). Aynı turu oyna, sonunda iki skoru da gör.']
+                      : ['Verba duel', 'A friend challenged you to a word duel (' + q.get('v') + '). Play the same round, then see both scores.'];
+    document.title = duel[0];
+    document.getElementById('title').textContent = duel[0];
+    document.getElementById('lead').textContent = duel[1];
+  }
   if (ok) {
     document.getElementById('open').href = app;
     location.href = app;   // opens Verba right away when it's installed
