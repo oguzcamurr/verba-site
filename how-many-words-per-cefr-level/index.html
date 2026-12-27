@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-v-koyu>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,6 @@
 <link rel="alternate" hreflang="en" href="https://verbavocab.com/how-many-words-per-cefr-level/">
 <link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/ingilizce-kac-kelime-bilmek-gerekir/">
 <link rel="alternate" hreflang="x-default" href="https://verbavocab.com/how-many-words-per-cefr-level/">
-<meta name="theme-color" content="#faf6f0">
 <meta name="apple-itunes-app" content="app-id=6820494280, affiliate-data=pt=128209741&amp;ct=site-en-cefr-words">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Verba">
@@ -21,71 +20,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/learn.css">
-<link rel="stylesheet" href="/assets/guides.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verbavocab.com/"}, {"@type": "ListItem", "position": 2, "name": "Words per CEFR level", "item": "https://verbavocab.com/how-many-words-per-cefr-level/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How many English words do you need for each CEFR level?", "description": "Vocabulary size for each CEFR level: five sets of figures side by side, why they disagree, and a calculator that turns your target into weeks.", "inLanguage": "en", "mainEntityOfPage": "https://verbavocab.com/how-many-words-per-cefr-level/", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Verba", "url": "https://verbavocab.com/"}, "publisher": {"@type": "Organization", "name": "Verba", "url": "https://verbavocab.com/", "logo": {"@type": "ImageObject", "url": "https://verbavocab.com/assets/img/icon-512.png"}}, "image": "https://verbavocab.com/assets/img/og-en.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How many words do you need for B2 English?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official number. Learners at B2 scored 3,250 to 3,750 on a test of the 5,000 most frequent words. The Oxford 3000 covers A1 to B2 with 3,000 words. The 2010 version of the Cambridge profile had 4,666 entries up to B2."}}, {"@type": "Question", "name": "How many words is C1 level?", "acceptedAnswer": {"@type": "Answer", "text": "On the XLex test, C1 goes with 3,750 to 4,500 of the 5,000 most frequent words. The Oxford 5000 adds 2,000 words at B2 to C1, which makes 5,000 in total. We found no separate C1 total for the Cambridge profile."}}, {"@type": "Question", "name": "Does the CEFR say how many words each level needs?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2001 framework leaves vocabulary size to the people who use it, such as course and exam writers. The numbers come from researchers and publishers."}}, {"@type": "Question", "name": "Is a word family the same as a word?", "acceptedAnswer": {"@type": "Answer", "text": "No. Help, helps and helped count as one word (a lemma). A word family also takes in helpful, helpless and helper. So 8,000 word families are more than 8,000 words."}}]}</script>
-<style>
-.learn.guide .l-hero { padding: 24px 0 16px; }
-.learn .g-src { padding: 6px 0 26px; }
-.g-body p + p { margin-top: 12px; }
-.k-wrap { overflow-x: auto; }
-.k-wrap.w { max-width: 1000px; }
-.k-wrap.w table { min-width: 680px; }
-sup a { text-decoration: none; font-weight: 800; }
-.g-body p.note { margin-top: 16px; }
-.k-wrap { margin: 16px 0 10px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); max-width: 860px; }
-table.k { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-table.k caption { text-align: left; padding: 16px 18px 6px; font-weight: 800; font-size: 15.5px; color: var(--ink); }
-table.k th, table.k td { text-align: left; vertical-align: top; padding: 11px 18px; border-top: 1px solid var(--line); font-weight: 600; color: var(--ink-2); }
-table.k thead th { border-top: 0; font: 800 13px/1.3 var(--sans); color: var(--muted); }
-table.k tbody td { white-space: nowrap; }
-table.k tbody th { font-weight: 800; color: var(--ink); }
-.calc, #hesapla { scroll-margin-top: 100px; }
-.calc { margin: 16px 0 10px; padding: 24px; border-radius: 26px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); max-width: 860px; }
-.calc form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin: 0; }
-.calc label { display: block; font-weight: 800; font-size: 15.5px; color: var(--ink); margin-bottom: 6px; }
-.calc select, .calc input { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid rgba(29, 26, 22, .28); background-color: var(--cream); color: var(--ink); font: 700 17px/1.3 var(--sans); }
-.calc input[aria-invalid="true"], .calc select[aria-invalid="true"] { border-color: #b4321a; }
-.calc :focus-visible { outline: 3px solid var(--terra); outline-offset: 2px; }
-.calc .btn { grid-column: 1 / -1; justify-self: start; }
-.calc output { display: block; }
-.calc .c-res { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-.calc .c-big { max-width: none; margin: 0; font: 600 clamp(26px, 4vw, 38px)/1.2 var(--serif); color: var(--ink); }
-.calc .c-res p + p { margin: 8px 0 0; }
-.calc .c-err { margin: 18px 0 0; color: #b4321a; font-weight: 800; }
-.calc .c-app { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; }
-.calc .c-app img { display: block; height: 44px; width: auto; }
-@media (max-width: 680px) {
-  .calc { padding: 18px 16px; }
-  table.k th, table.k td { padding: 10px 7px; font-size: 14.5px; }
-  table.k th:first-child { padding-left: 14px; }
-  table.k caption { padding: 14px 14px 6px; }
-  table.k thead th { font-size: 12px; }
-}
-@media (max-width: 440px) { .calc form { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body class="learn lp guide">
+<meta name="theme-color" content="#1A1411"><meta name="color-scheme" content="dark"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/varlik/s.css?v=tqprlq"><script src="/varlik/s.js?v=tqprlq" defer></script></head>
+<body class="v s a-rehber" data-nesne="kelime" data-yol="/how-many-words-per-cefr-level/">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/img/icon-160.webp" width="160" height="160" alt="">Verba</a>
-<nav class="sections" aria-label="On this page"><a href="#table">Table</a><a href="#why">Why they differ</a><a href="#calculator">Calculator</a><a href="#sources">Sources</a></nav>
-<a class="badge top-badge" href="https://apps.apple.com/app/apple-store/id6820494280?pt=128209741&amp;ct=site-en-cefr-words&amp;mt=8"><img src="/assets/img/badge-en.svg" width="120" height="40" alt="Download on the App Store"></a>
-</div></header>
-<main id="main">
+<header class="ust"><a class="marka" href="/"><img src="/assets/img/icon-160.webp" width="30" height="30" alt="">Verba</a><nav class="bolum" aria-label="On this page"><a href="#table">Table</a><a href="#why">Why they differ</a><a href="#calculator">Calculator</a><a href="#sources">Sources</a></nav><details class="menu dilsiz"><summary data-ek aria-label="Language and lists">EN</summary><div class="menu-ic"><nav class="yol-dar" data-ek aria-hidden="false"><a href="#table">Table</a><a href="#why">Why they differ</a><a href="#calculator">Calculator</a><a href="#sources">Sources</a><hr></nav></div></details><a class="indir v-cta" data-ct="site-en-cefr-words" href="https://apps.apple.com/app/apple-store/id6820494280?pt=128209741&amp;ct=site-en-cefr-words&amp;mt=8">Get the app</a></header>
+<main id="main"><i class="kenar" data-ek aria-hidden="true"><b></b></i>
 <section class="l-hero"><div class="wrap">
 <nav class="crumbs" aria-label="breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Words per CEFR level</li></ol></nav>
 <span class="eyebrow">Guide · A1 to C2</span>
 <h1>How many English words do you need for each CEFR level?</h1>
-<p class="answer"><strong>Short answer:</strong> No official number exists. On a test of the 5,000 most frequent English words, B1 goes with about 2,750 to 3,250 known words, B2 with 3,250 to 3,750 and C1 with 3,750 to 4,500 <sup><a href="#s1" aria-label="Source 1">[1]</a>, <a href="#s2" aria-label="Source 2">[2]</a></sup>. Publishers' word lists give other totals: 3,000 words up to B2 at Oxford <sup><a href="#s5" aria-label="Source 5">[5]</a></sup>, 4,666 entries up to B2 at Cambridge <sup><a href="#s3" aria-label="Source 3">[3]</a></sup>.</p>
+<p class="answer"><strong>Short answer:</strong> <span class="ilk">No official number exists.</span> On a test of the 5,000 most frequent English words, B1 goes with about 2,750 to 3,250 known words, B2 with 3,250 to 3,750 and C1 with 3,750 to 4,500 <sup><a href="#s1" aria-label="Source 1">[1]</a>, <a href="#s2" aria-label="Source 2">[2]</a></sup>. Publishers' word lists give other totals: 3,000 words up to B2 at Oxford <sup><a href="#s5" aria-label="Source 5">[5]</a></sup>, 4,666 entries up to B2 at Cambridge <sup><a href="#s3" aria-label="Source 3">[3]</a></sup>.</p>
 <ul class="facts"><li>7 sources, all linked</li><li>Weeks calculator</li></ul>
 <p class="g-meta">Last updated: 2026-12-27</p>
-</div></section>
-<article class="g-body"><div class="wrap">
+<div class="g-resim r-basamak" data-ek data-r="basamak" data-v="{&quot;v&quot;:[[&quot;A1&quot;,1477,&quot;1,477&quot;],[&quot;A2&quot;,2156,&quot;2,156&quot;],[&quot;B1&quot;,3263,&quot;3,263&quot;],[&quot;B2&quot;,3304,&quot;3,304&quot;],[&quot;C1&quot;,3690,&quot;3,690&quot;],[&quot;C2&quot;,4068,&quot;4,068&quot;]],&quot;b&quot;:&quot;Average in Greece&quot;}" aria-hidden="true"><p class="r-ad">Average in Greece</p></div></div></section>
+<article class="g-body"><div class="wrap"><nav class="icindekiler" data-ek aria-label="On this page"><ol><li><a href="#table">Words per level, source by source</a></li><li><a href="#why">Why the numbers disagree</a></li><li><a href="#b1">How many words to read or listen without help?</a></li><li><a href="#calculator">How many weeks to your target?</a></li><li><a href="#b2">What to do with the number</a></li><li><a href="#b3">Where Verba fits</a></li></ol></nav>
 <h2 id="table">Words per level, source by source</h2>
 <p>The first three columns are test results: words that learners recognised. The last two are word lists: words that a publisher places at a level, counted from A1 up. On a phone, swipe the table sideways.</p>
 <div class="k-wrap w" role="region" tabindex="0" aria-label="Vocabulary size by CEFR level in five sources"><table class="k"><caption>Vocabulary size by CEFR level</caption><thead><tr><th scope="col">Level</th><th scope="col">XLex band <sup><a href="#s1" aria-label="Source 1">[1]</a>, <a href="#s2" aria-label="Source 2">[2]</a></sup></th><th scope="col">Average in Hungary <sup><a href="#s1" aria-label="Source 1">[1]</a></sup></th><th scope="col">Average in Greece <sup><a href="#s1" aria-label="Source 1">[1]</a></sup></th><th scope="col">Cambridge profile, total so far <sup><a href="#s3" aria-label="Source 3">[3]</a>, <a href="#s4" aria-label="Source 4">[4]</a></sup></th><th scope="col">Oxford lists, total so far <sup><a href="#s5" aria-label="Source 5">[5]</a></sup></th></tr></thead><tbody><tr><th scope="row">A1</th><td>below 1,500</td><td>no data</td><td>1,477</td><td>601</td><td>–</td></tr><tr><th scope="row">A2</th><td>1,500–2,500</td><td>no data</td><td>2,156</td><td>1,526</td><td>–</td></tr><tr><th scope="row">B1</th><td>2,750–3,250</td><td>3,135</td><td>3,263</td><td>2,955</td><td>–</td></tr><tr><th scope="row">B2</th><td>3,250–3,750</td><td>3,668</td><td>3,304</td><td>4,666</td><td>3,000</td></tr><tr><th scope="row">C1</th><td>3,750–4,500</td><td>4,340</td><td>3,690</td><td>no figure</td><td>5,000</td></tr><tr><th scope="row">C2</th><td>4,500–5,000</td><td>no data</td><td>4,068</td><td>6,970</td><td>not covered</td></tr></tbody></table></div>
@@ -105,7 +56,7 @@ table.k tbody th { font-weight: 800; color: var(--ink); }
 <h3>They count “a word” in different ways</h3>
 <p>XLex counts lemmas: <em>help, helps, helped</em> and <em>helping</em> are one word. Studies of reading often count word families, which also include <em>helpful, helpless</em> and <em>helper</em>. Do not subtract one kind of number from the other.</p>
 <p class="note">The CEFR itself sets no word counts. Its 2001 text invites the people who use it to consider what vocabulary size learners need <sup><a href="#s1" aria-label="Source 1">[1]</a></sup>.</p>
-<h2>How many words to read or listen without help?</h2>
+<h2 id="b1">How many words to read or listen without help?</h2>
 <p>This is a separate question from the CEFR level. Paul Nation counted the words in novels, newspapers and recorded speech <sup><a href="#s6" aria-label="Source 6">[6]</a>, <a href="#s7" aria-label="Source 7">[7]</a></sup>. All figures are word families, and proper names come on top.</p>
 <div class="k-wrap"><table class="k"><caption>Word families needed (Nation 2006)</caption><thead><tr><th scope="col">What you follow</th><th scope="col">95% of the words</th><th scope="col">98% of the words</th></tr></thead><tbody><tr><th scope="row">Novels</th><td>about 4,000</td><td>8,000–9,000</td></tr><tr><th scope="row">Talk radio and conversation</th><td>about 3,000</td><td>6,000–7,000</td></tr></tbody></table></div>
 <p>These figures come from the texts, not from testing readers. For listening, van Zeeland and Schmitt (2012) suggest that 95% may be enough, which they put at 2,000 to 3,000 word families <sup><a href="#s6" aria-label="Source 6">[6]</a></sup>.</p>
@@ -123,17 +74,17 @@ table.k tbody th { font-weight: 800; color: var(--ink); }
 <p>New words ÷ (words a day × days a week). New words means the gap between your two levels: the top of each XLex band, and the running total of the Cambridge profile. You get a range because the two sources differ.</p>
 <p><strong>Example:</strong> from A2 to B2 the gap is 1,250 words by XLex and 3,140 by the Cambridge profile. At 10 words a day, 5 days a week, that is 25 to 63 weeks.</p>
 <p><strong>What it leaves out:</strong> forgetting, review time, and everything else a level needs, such as grammar, listening, speaking and writing. Read the result as a best case, not as a promise.</p>
-<h2>What to do with the number</h2>
+<h2 id="b2">What to do with the number</h2>
 <ul>
 <li>Start with frequent words. You meet them in almost every text.</li>
 <li>Review before you add. <a href="/spaced-repetition-vocabulary/">Spaced repetition</a> brings a word back after longer and longer gaps.</li>
 <li>Learn from your level, not from the total. Browse the <a href="/english-vocabulary/">word lists by CEFR level</a>.</li>
 </ul>
-<h2>Where Verba fits</h2>
+<h2 id="b3">Where Verba fits</h2>
 <p>Verba is an iPhone app that puts words on your Lock Screen, Home Screen and Apple Watch. Free: nearly 900 English words (A1 to A2), every widget and daily review after 1, 2, 4, 8, 16 and 32 days. No account and no ads. Words from B1 to C2 are part of Verba Pro, which is paid.</p>
 <p>These numbers describe the app. They are not what a level requires.</p>
 </div></article>
-<div class="wrap"><aside class="app-cta compact"><div class="cta-body"><h2>Your next word, on your Lock Screen</h2>
+<div class="wrap"><aside class="app-cta compact"><div class="cam" data-ek aria-hidden="true"><div class="cam-i"><span class="cam-t"></span><span class="cam-s">9:41</span><p class="cam-k"><b>borrow</b> <i>take for a while</i><em>Can I borrow your pen for a minute?</em></p></div></div><div class="cta-body"><h2>Your next word, on your Lock Screen</h2>
 <div class="cta-actions"><a class="badge" href="https://apps.apple.com/app/apple-store/id6820494280?pt=128209741&amp;ct=site-en-cefr-words&amp;mt=8"><img src="/assets/img/badge-en.svg" width="120" height="40" alt="Download on the App Store"></a></div>
 <p class="iphone-only">Verba is available on iPhone only. There is no Android version yet.</p></div></aside></div>
 <section class="l-faq"><div class="wrap"><h2>Frequently asked questions</h2><div class="faq"><details><summary>How many words do you need for B2 English?</summary><p>There is no official number. Learners at B2 scored 3,250 to 3,750 on a test of the 5,000 most frequent words. The Oxford 3000 covers A1 to B2 with 3,000 words. The 2010 version of the Cambridge profile had 4,666 entries up to B2.</p></details><details><summary>How many words is C1 level?</summary><p>On the XLex test, C1 goes with 3,750 to 4,500 of the 5,000 most frequent words. The Oxford 5000 adds 2,000 words at B2 to C1, which makes 5,000 in total. We found no separate C1 total for the Cambridge profile.</p></details><details><summary>Does the CEFR say how many words each level needs?</summary><p>No. The 2001 framework leaves vocabulary size to the people who use it, such as course and exam writers. The numbers come from researchers and publishers.</p></details><details><summary>Is a word family the same as a word?</summary><p>No. Help, helps and helped count as one word (a lemma). A word family also takes in helpful, helpless and helper. So 8,000 word families are more than 8,000 words.</p></details></div></div></section>

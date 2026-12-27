@@ -6,19 +6,30 @@
   var fmt = function (s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ""; }); };
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
-  // listen: the browser's own English voice (no audio files)
-  if ("speechSynthesis" in window && window.SpeechSynthesisUtterance) {
-    document.querySelectorAll(".say").forEach(function (b) {
-      b.hidden = false;
-      b.addEventListener("click", function () {
-        speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(b.getAttribute("data-say"));
-        u.lang = "en-US"; u.rate = 0.9;
-        b.classList.add("on"); u.onend = u.onerror = function () { b.classList.remove("on"); };
-        speechSynthesis.speak(u);
-      });
+  // listen: Verba's own recordings (/assets/ses/); the browser's English voice only if a recording cannot be played
+  var ses = null, calan = null;
+  var sus = function () { if (calan) calan.classList.remove("on"); calan = null; if (ses) { ses.onended = ses.onerror = null; ses.pause(); } if (window.speechSynthesis) speechSynthesis.cancel(); };
+  var robot = function (b) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return sus();
+    var u = new SpeechSynthesisUtterance(b.getAttribute("data-say"));
+    u.lang = "en-US"; u.rate = 0.9;
+    u.onend = u.onerror = function () { if (calan === b) sus(); };
+    speechSynthesis.speak(u);
+  };
+  document.querySelectorAll(".say").forEach(function (b) {
+    var ad = b.getAttribute("data-ses");
+    if (!ad && !window.speechSynthesis) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      sus(); calan = b; b.classList.add("on");
+      if (!ad) return robot(b);
+      ses = ses || new Audio();
+      var bitti = false, dus = function (e) { if (bitti || calan !== b || (e && e.name === "AbortError")) return; bitti = true; robot(b); };
+      ses.onended = function () { if (calan === b) sus(); }; ses.onerror = function () { dus(); };
+      ses.src = "/assets/ses/" + ad + ".m4a";
+      var p = ses.play(); if (p && p.catch) p.catch(dus);
     });
-  }
+  });
   document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
   // the "add to Verba" link for a list of [word, meaning]
