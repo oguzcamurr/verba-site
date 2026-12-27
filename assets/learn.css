@@ -1,6 +1,6 @@
 /* Verba learning pages (lists, study pages, tests). Builds on site.css: same tokens, type and card language. */
 body.learn { background: var(--cream); }
-.learn section { padding: 0; }
+:where(.learn) section { padding: 0; }
 .top-badge { margin-left: auto; }
 .learn .top nav.sections { gap: 18px; }
 .learn .top nav.sections a { font-size: 14.5px; }
