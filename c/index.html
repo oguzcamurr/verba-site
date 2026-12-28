@@ -62,9 +62,88 @@
     document.getElementById('title').textContent = duel[0];
     document.getElementById('lead').textContent = duel[1];
   }
+  // Verba 3.1.1: Light Round (?g=ring). The page shows the friend's lanterns and "Get Verba" copies this invite, so the first
+  // launch can open it (Verba reads the clipboard only when its Paste button is tapped).
+  var ring = ok && q.get('g') === 'ring';
+  if (ring) {
+    var T = {
+      en: ['A friend challenged you to a duel', 'The same 20 words, the same 180 seconds. Free, no account needed.', 'Play in Verba', 'Get it on the App Store',
+           "Don't have Verba yet? Tapping “Get it” copies your invite. Open Verba and tap Paste.", 'lanterns lit by your friend', 'Lantern Round'],
+      tr: ['Arkadaşın seni düelloya çağırdı', 'Aynı 20 kelime, aynı 180 saniye. Ücretsiz, hesap gerekmez.', "Verba'da oyna", "App Store'dan indir",
+           "Verba yüklü değil mi? İndir'e dokununca davetin kopyalanır. Verba'yı açınca Yapıştır'a dokunman yeter.", 'arkadaşının feneri', 'Işık Turu'],
+      es: ['Te han retado a un duelo', 'Las mismas 20 palabras, los mismos 180 segundos. Gratis y sin cuenta.', 'Jugar en Verba', 'Descargar en el App Store',
+           '¿Aún no tienes Verba? Al tocar «Descargar» se copia tu invitación. Abre Verba y toca Pegar.', 'faroles de tu rival', 'Ronda de luces'],
+      de: ['Du wurdest zum Duell herausgefordert', 'Dieselben 20 Wörter, dieselben 180 Sekunden. Kostenlos, ohne Konto.', 'In Verba spielen', 'Im App Store laden',
+           'Noch kein Verba? Beim Tippen auf „Laden“ wird deine Einladung kopiert. Öffne Verba und tippe auf Einsetzen.', 'Laternen der Gegenseite', 'Lichterrunde'],
+      fr: ['On te défie en duel', 'Les mêmes 20 mots, les mêmes 180 secondes. Gratuit, sans compte.', 'Jouer dans Verba', "Télécharger dans l'App Store",
+           'Pas encore Verba ? Toucher « Télécharger » copie ton invitation. Ouvre Verba et touche Coller.', 'lanternes de ton adversaire', 'Ronde des lumières']
+    };
+    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase(), t = T[lang] || T.en;
+    document.documentElement.lang = T[lang] ? lang : 'en';
+    document.title = 'Verba · ' + t[6];
+    ['title', 'lead', 'open', 'store', 'note'].forEach(function (id, i) { document.getElementById(id).textContent = t[i]; });
+    var st = document.createElement('style'); st.textContent = '#ring { display:none; margin:0 0 22px; border-radius:26px; overflow:hidden; box-shadow:0 14px 34px rgba(20,22,70,.28); } #ring svg { display:block; width:100%; height:auto; } .ring #ring { display:block; } .ring h1 { font-family:Georgia,"Times New Roman",serif; line-height:1.15; } .ring #note { background:rgba(255,255,255,.72); border-radius:16px; padding:14px 16px; text-align:left; font-size:15px; margin-top:20px; } @media (prefers-color-scheme: dark) { .ring #note { background:rgba(255,255,255,.08); } .ring .secondary { color:#f0946a; border-color:#f0946a; } } .ring main{text-align:center} .ring #ring{display:block}'; document.head.appendChild(st);
+    var box = document.createElement('div'); box.id = 'ring'; box.setAttribute('aria-hidden', 'true');
+    document.getElementById('title').before(box); document.body.classList.add('ring');
+    var marks = friendMarks(q.get('d'));
+    document.getElementById('ring').innerHTML = drawRing(marks, t);
+    document.getElementById('store').addEventListener('click', function (e) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      e.preventDefault();
+      var to = this.href, gone = false, go = function () { if (!gone) { gone = true; location.href = to; } };
+      navigator.clipboard.writeText('https://verbavocab.com/c/?' + ['g', 'l', 'v', 'd'].map(function (k) {
+        return k + '=' + encodeURIComponent(q.get(k)); }).join('&')).then(go, go);
+      setTimeout(go, 800);
+    });
+  }
+
+  // The friend's 20 lanterns out of the link (Verba's DuelLogCodec): 1 right, 0 wrong; null when it can't be read.
+  function friendMarks(d) {
+    try {
+      var raw = atob(d.replace(/-/g, '+').replace(/_/g, '/')), at = 13 * 8, end = (raw.length - 8) * 8, marks = {};
+      if (raw.charCodeAt(0) !== 2 || raw.charCodeAt(12) !== 1) return null;
+      var read = function (n) {
+        var v = 0;
+        while (n--) { if (at >= end) throw 0; v = v * 2 + (raw.charCodeAt(at >> 3) >> (7 - at % 8) & 1); at++; }
+        return v;
+      };
+      var time = function () { return read(read(1) ? 20 : 12); };
+      var count = read(8); time();
+      while (count--) {
+        var slot = read(5), kind = read(2); time();
+        if (slot < 20 && kind < 2 && !(slot in marks)) marks[slot] = kind;
+      }
+      return marks;
+    } catch (e) { return null; }
+  }
+
+  function drawRing(marks, t) {
+    var out = '', lit = 0, n = 20, order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    var y = function (i) { return Math.cos(i / n * 2 * Math.PI); };
+    order.sort(function (a, b) { return y(a) - y(b); });
+    order.forEach(function (i) {
+      var a = i / n * 2 * Math.PI, near = (Math.cos(a) + 1) / 2, k = 0.55 + 0.55 * near;
+      var x = 200 + 158 * Math.sin(a), cy = 138 + 92 * Math.cos(a), m = marks ? marks[i] : 1;
+      if (m === 1) lit++;
+      out += '<g transform="translate(' + x.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + k.toFixed(2) + ')">' +
+        (m === 1 ? '<circle r="34" fill="url(#g)"/>' : '') +
+        '<rect x="-7" y="-20" width="14" height="4" rx="2" fill="#b98a4a"/><rect x="-7" y="16" width="14" height="4" rx="2" fill="#b98a4a"/>' +
+        '<rect x="-15" y="-17" width="30" height="34" rx="13" fill="' + (m === 1 ? 'url(#l)' : m === 0 ? '#1b1c3e' : '#4a50a8') + '"/></g>';
+    });
+    return '<svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg"><defs>' +
+      '<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1137"/><stop offset=".72" stop-color="#2d3282"/><stop offset="1" stop-color="#6d4568"/></linearGradient>' +
+      '<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98f"/><stop offset="1" stop-color="#ee9438"/></linearGradient>' +
+      '<radialGradient id="g"><stop offset="0" stop-color="#ffab4a" stop-opacity=".6"/><stop offset="1" stop-color="#ffab4a" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="400" height="290" fill="url(#s)"/><ellipse cx="200" cy="138" rx="158" ry="92" fill="none" stroke="#d9a566" stroke-opacity=".5"/>' + out +
+      '<g text-anchor="middle" fill="#fbf3e6" font-family="-apple-system,system-ui,sans-serif">' +
+      (marks ? '<text x="200" y="146" font-size="54" font-weight="800">' + lit + '</text><text x="200" y="170" font-size="14" fill="#dfe1ff">' + t[5] + '</text>'
+             : '<text x="200" y="148" font-size="27" font-weight="700" font-family="Georgia,serif">' + t[6] + '</text>') + '</g></svg>';
+  }
+
   if (ok) {
     document.getElementById('open').href = app;
-    location.href = app;   // opens Verba right away when it's installed
+    if (!ring) location.href = app;   // opens Verba right away when it's installed
   } else {
     document.getElementById('open').style.display = 'none';
   }
