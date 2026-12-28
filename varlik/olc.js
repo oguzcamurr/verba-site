@@ -12,5 +12,5 @@
   function g(o){try{n.sendBeacon(U,JSON.stringify({o:o,p:location.pathname,l:l,c:c,k:k}))}catch(e){}}
   function ac(){g("ac")}
   if(d.visibilityState==="visible"&&!d.prerendering)ac();else d.addEventListener("visibilitychange",function f(){if(d.visibilityState==="visible"){d.removeEventListener("visibilitychange",f);ac()}});
-  d.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]');if(x)g("tik")},true);
+  d.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]:not([href*="write-review"])');if(x)g("tik")},true);
 })();
