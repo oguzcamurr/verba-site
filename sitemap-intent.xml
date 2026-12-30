@@ -105,6 +105,56 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://verbavocab.com/tr/isik-turu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://verbavocab.com/de/lichterrunde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://verbavocab.com/lantern-round/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verbavocab.com/es/ronda-de-luces/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://verbavocab.com/fr/ronde-des-lumieres/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/isik-turu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verbavocab.com/lantern-round/"/>
+  </url>
+  <url>
+    <loc>https://verbavocab.com/lantern-round/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://verbavocab.com/de/lichterrunde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://verbavocab.com/lantern-round/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verbavocab.com/es/ronda-de-luces/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://verbavocab.com/fr/ronde-des-lumieres/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/isik-turu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verbavocab.com/lantern-round/"/>
+  </url>
+  <url>
+    <loc>https://verbavocab.com/es/ronda-de-luces/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://verbavocab.com/de/lichterrunde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://verbavocab.com/lantern-round/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verbavocab.com/es/ronda-de-luces/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://verbavocab.com/fr/ronde-des-lumieres/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/isik-turu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verbavocab.com/lantern-round/"/>
+  </url>
+  <url>
+    <loc>https://verbavocab.com/de/lichterrunde/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://verbavocab.com/de/lichterrunde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://verbavocab.com/lantern-round/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verbavocab.com/es/ronda-de-luces/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://verbavocab.com/fr/ronde-des-lumieres/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/isik-turu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verbavocab.com/lantern-round/"/>
+  </url>
+  <url>
+    <loc>https://verbavocab.com/fr/ronde-des-lumieres/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://verbavocab.com/de/lichterrunde/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://verbavocab.com/lantern-round/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verbavocab.com/es/ronda-de-luces/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://verbavocab.com/fr/ronde-des-lumieres/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://verbavocab.com/tr/isik-turu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verbavocab.com/lantern-round/"/>
+  </url>
+  <url>
     <loc>https://verbavocab.com/learn-vocabulary-without-lessons/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
